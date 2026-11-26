@@ -9,7 +9,7 @@
    6. About
    7. Destinations
    8. Packages + Booking
-   9. Gallery
+   9. Gallery & Ulasan
    10. Contact
    11. Footer
    12. Modal & Toast
@@ -18,15 +18,13 @@
 
 /* ---------- 1. Variabel & dasar ---------- */
 :root {
-  --navy: #13294b;
-  --ocean: #1478e0;
-  --ocean-dark: #0d4fa8;
-  --sky: #eaf5ff;
-  --coral: #ff5a4f;
-  --orange: #ff9a3c;
-  --sun: #ffc233;
-  --pink: #ff5b8d;
-  --text: #3a4a63;
+  --navy: #17324b;
+  --ocean: #1b6b76;
+  --ocean-dark: #15515b;
+  --sky: #f1f6f5;
+  --coral: #b95443;
+  --sun: #f2c46d;
+  --text: #435365;
   --white: #ffffff;
 }
 
@@ -37,7 +35,7 @@ html {
 body {
   font-family: "Plus Jakarta Sans", sans-serif;
   color: var(--text);
-  line-height: 1.7;
+  line-height: 1.65;
   background-color: var(--white);
 }
 
@@ -58,75 +56,73 @@ img {
 a:focus-visible,
 button:focus-visible,
 .form-control:focus-visible {
-  outline: 3px solid var(--sun);
-  outline-offset: 2px;
+  outline: 3px solid var(--coral);
+  outline-offset: 3px;
 }
 
 /* ---------- 2. Tombol ---------- */
 .btn {
+  min-height: 44px;
   font-weight: 600;
-  border-radius: 50px;
-  padding: 10px 26px;
+  border-radius: 14px;
+  padding: 10px 22px;
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .btn-sm {
-  padding: 8px 20px;
+  padding: 8px 18px;
 }
 
 .btn-sunset {
   color: var(--white);
   border: none;
-  background: linear-gradient(135deg, var(--orange), var(--coral));
-  box-shadow: 0 8px 20px rgba(255, 90, 79, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  background: var(--coral);
 }
 
 .btn-sunset:hover,
 .btn-sunset:focus {
   color: var(--white);
   transform: translateY(-2px);
-  box-shadow: 0 12px 26px rgba(255, 90, 79, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  background: #a44839;
+  box-shadow: 0 6px 16px rgba(23, 50, 75, 0.16);
 }
 
 .btn-glass {
   color: var(--white);
-  background: rgba(255, 255, 255, 0.18);
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(23, 50, 75, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.72);
 }
 
 .btn-glass:hover {
-  color: var(--navy);
-  background: var(--white);
+  color: var(--white);
+  background: rgba(23, 50, 75, 0.62);
   transform: translateY(-2px);
 }
 
 .btn-ocean {
   color: var(--white);
   border: none;
-  background: linear-gradient(135deg, #2e96ff, var(--ocean-dark));
-  box-shadow: 0 8px 18px rgba(20, 120, 224, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  background: var(--ocean);
 }
 
 .btn-ocean:hover {
   color: var(--white);
   transform: translateY(-2px);
-  box-shadow: 0 12px 24px rgba(20, 120, 224, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  background: var(--ocean-dark);
+  box-shadow: 0 6px 16px rgba(23, 50, 75, 0.16);
 }
 
 /* ---------- 3. Navbar ---------- */
 #mainNav {
   padding: 16px 0;
+  background: transparent;
   transition: background 0.3s, box-shadow 0.3s, padding 0.3s;
 }
 
 #mainNav.scrolled {
   padding: 8px 0;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 6px 24px rgba(19, 41, 75, 0.12);
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 4px 16px rgba(23, 50, 75, 0.1);
 }
 
 .navbar-brand {
@@ -140,10 +136,13 @@ button:focus-visible,
 }
 
 #mainNav .nav-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
   color: rgba(255, 255, 255, 0.92);
   font-weight: 600;
   padding: 8px 14px;
-  border-radius: 50px;
+  border-radius: 10px;
   transition: background 0.2s, color 0.2s;
 }
 
@@ -173,10 +172,12 @@ button:focus-visible,
 }
 
 .navbar-toggler {
+  min-width: 44px;
+  min-height: 44px;
   border: none;
   color: var(--white);
   font-size: 1.9rem;
-  padding: 0 6px;
+  padding: 0;
 }
 
 .navbar-toggler:focus {
@@ -195,7 +196,7 @@ button:focus-visible,
   align-items: center;
   padding: 120px 0 160px;
   background:
-    linear-gradient(100deg, rgba(19, 41, 75, 0.78) 0%, rgba(19, 41, 75, 0.35) 55%, rgba(255, 120, 60, 0.15) 100%),
+    linear-gradient(100deg, rgba(23, 50, 75, 0.82) 0%, rgba(23, 50, 75, 0.48) 58%, rgba(23, 50, 75, 0.16) 100%),
     url("images/hero.jpg") center / cover no-repeat;
 }
 
@@ -206,17 +207,19 @@ button:focus-visible,
 
 .hero h1 {
   color: var(--white);
-  font-size: 3.6rem;
+  max-width: 760px;
+  font-size: clamp(2.4rem, 4.2vw, 3.6rem);
   font-weight: 800;
+  line-height: 1.1;
   margin-bottom: 20px;
-  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.28);
 }
 
 .hero-sub {
   color: rgba(255, 255, 255, 0.95);
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   max-width: 600px;
-  margin-bottom: 32px;
+  margin-bottom: 28px;
 }
 
 .hero-buttons {
@@ -236,7 +239,7 @@ button:focus-visible,
 
 /* ---------- 5. Section umum ---------- */
 .section {
-  padding: 90px 0;
+  padding: 80px 0;
 }
 
 .section-white {
@@ -244,10 +247,7 @@ button:focus-visible,
 }
 
 .section-sky {
-  background:
-    radial-gradient(circle at 10% 0%, rgba(255, 194, 51, 0.22), transparent 40%),
-    radial-gradient(circle at 95% 100%, rgba(46, 150, 255, 0.2), transparent 45%),
-    var(--sky);
+  background: var(--sky);
 }
 
 .section-head {
@@ -256,7 +256,7 @@ button:focus-visible,
 }
 
 .section-title {
-  font-size: 2.4rem;
+  font-size: clamp(1.8rem, 3vw, 2.3rem);
   font-weight: 800;
   margin-bottom: 14px;
 }
@@ -278,15 +278,15 @@ button:focus-visible,
   bottom: 0;
   width: 75%;
   height: 75%;
-  border-radius: 28px;
-  background: linear-gradient(135deg, var(--sun), var(--coral));
+  border-radius: 22px;
+  background: var(--sky);
 }
 
 .about-photo img {
   position: relative;
   width: 100%;
-  border-radius: 28px;
-  box-shadow: 0 24px 50px rgba(19, 41, 75, 0.3);
+  border-radius: 22px;
+  box-shadow: 0 14px 32px rgba(23, 50, 75, 0.16);
 }
 
 .about-badge {
@@ -298,13 +298,13 @@ button:focus-visible,
   gap: 10px;
   max-width: 220px;
   padding: 12px 16px;
-  border-radius: 16px;
+  border-radius: 14px;
   background: var(--white);
   color: var(--navy);
   font-weight: 700;
   font-size: 0.9rem;
   line-height: 1.3;
-  box-shadow: 0 14px 30px rgba(19, 41, 75, 0.22);
+  box-shadow: 0 8px 20px rgba(23, 50, 75, 0.14);
 }
 
 .about-badge i {
@@ -318,10 +318,9 @@ button:focus-visible,
   gap: 14px;
   height: 100%;
   padding: 16px;
-  border-radius: 18px;
+  border-radius: 16px;
   background: var(--white);
   border: 1px solid #e3edf9;
-  box-shadow: 0 10px 26px rgba(19, 41, 75, 0.08);
 }
 
 .value-card h3 {
@@ -343,24 +342,24 @@ button:focus-visible,
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 6px 14px rgba(0, 0, 0, 0.15);
 }
 
-.icon-blue   { background: linear-gradient(135deg, #3aa0ff, var(--ocean-dark)); }
-.icon-orange { background: linear-gradient(135deg, var(--sun), var(--orange)); }
-.icon-pink   { background: linear-gradient(135deg, #ff8fb1, var(--pink)); }
-.icon-yellow { background: linear-gradient(135deg, #ffb347, var(--coral)); }
+.icon-blue,
+.icon-orange { background: var(--ocean); }
+.icon-pink,
+.icon-yellow { background: var(--coral); }
 
 /* ---------- 7. Destinations ---------- */
 .dest-card {
   height: 100%;
   overflow: hidden;
-  border-radius: 24px;
+  border-radius: 20px;
   background: var(--white);
-  box-shadow: 0 16px 36px rgba(19, 41, 75, 0.14);
-  transition: transform 0.3s, box-shadow 0.3s;
+  border: 1px solid rgba(23, 50, 75, 0.08);
+  transition: transform 0.25s, box-shadow 0.25s;
 }
 
 .dest-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 24px 46px rgba(19, 41, 75, 0.22);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 26px rgba(23, 50, 75, 0.12);
 }
 
 .dest-photo {
@@ -380,22 +379,22 @@ button:focus-visible,
 }
 
 .dest-body {
-  padding: 20px 22px 24px;
+  padding: 18px 20px 22px;
 }
 
 .dest-body h3 {
-  font-size: 1.35rem;
+  font-size: 1.2rem;
   font-weight: 700;
   margin-bottom: 4px;
 }
 
 .dest-body p {
   margin-bottom: 0;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
 }
 
 .dest-loc {
-  color: var(--ocean);
+  color: var(--ocean-dark);
   font-weight: 600;
   margin-bottom: 8px !important;
 }
@@ -409,16 +408,15 @@ button:focus-visible,
 .pack-card {
   height: 100%;
   overflow: hidden;
-  border-radius: 24px;
+  border-radius: 20px;
   background: var(--white);
-  border: 1px solid #e3edf9;
-  box-shadow: 0 16px 36px rgba(19, 41, 75, 0.12);
-  transition: transform 0.3s, box-shadow 0.3s;
+  border: 1px solid rgba(23, 50, 75, 0.1);
+  transition: transform 0.25s, box-shadow 0.25s;
 }
 
 .pack-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 24px 46px rgba(20, 120, 224, 0.24);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 26px rgba(23, 50, 75, 0.12);
 }
 
 .pack-photo {
@@ -437,16 +435,16 @@ button:focus-visible,
   left: 14px;
   bottom: 14px;
   padding: 6px 14px;
-  border-radius: 50px;
+  border-radius: 10px;
   font-size: 0.82rem;
   font-weight: 700;
   color: var(--navy);
   background: var(--sun);
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 3px 10px rgba(23, 50, 75, 0.14);
 }
 
 .pack-body {
-  padding: 20px 22px 24px;
+  padding: 18px 20px 22px;
 }
 
 .pack-body h3 {
@@ -465,7 +463,7 @@ button:focus-visible,
   margin-bottom: 16px;
   font-size: 1.4rem;
   font-weight: 800;
-  color: var(--coral);
+  color: #a44839;
   font-family: "Bricolage Grotesque", sans-serif;
 }
 
@@ -478,14 +476,12 @@ button:focus-visible,
 
 /* Booking */
 .booking-box {
-  margin-top: 80px;
-  padding: 44px;
-  border-radius: 32px;
+  margin-top: 64px;
+  padding: 38px;
+  border-radius: 24px;
   color: var(--white);
-  background:
-    radial-gradient(circle at 100% 0%, rgba(255, 194, 51, 0.45), transparent 40%),
-    linear-gradient(135deg, #2e96ff 0%, var(--ocean-dark) 100%);
-  box-shadow: 0 30px 60px rgba(13, 79, 168, 0.4);
+  background: linear-gradient(120deg, var(--ocean), var(--ocean-dark));
+  box-shadow: 0 16px 36px rgba(23, 50, 75, 0.16);
   scroll-margin-top: 90px;
 }
 
@@ -498,11 +494,9 @@ button:focus-visible,
 .booking-total {
   margin-top: 24px;
   padding: 18px 22px;
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 .booking-total span {
@@ -513,14 +507,14 @@ button:focus-visible,
 .booking-total strong {
   font-family: "Bricolage Grotesque", sans-serif;
   font-size: 2rem;
-  color: var(--sun);
+  color: #ffdc91;
 }
 
 .booking-form {
-  padding: 28px;
-  border-radius: 24px;
+  padding: 24px;
+  border-radius: 18px;
   background: var(--white);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 10px 24px rgba(23, 50, 75, 0.14);
 }
 
 .form-label {
@@ -531,8 +525,9 @@ button:focus-visible,
 
 .form-control,
 .form-select {
+  min-height: 44px;
   padding: 11px 14px;
-  border-radius: 12px;
+  border-radius: 10px;
   border: 1.5px solid #d5e2f2;
   background-color: #f8fbff;
 }
@@ -540,7 +535,7 @@ button:focus-visible,
 .form-control:focus,
 .form-select:focus {
   border-color: var(--ocean);
-  box-shadow: 0 0 0 4px rgba(20, 120, 224, 0.18);
+  box-shadow: 0 0 0 3px rgba(27, 107, 118, 0.16);
   background-color: var(--white);
 }
 
@@ -548,16 +543,16 @@ button:focus-visible,
   font-weight: 500;
 }
 
-/* ---------- 9. Gallery ---------- */
+/* ---------- 9. Gallery & Ulasan ---------- */
 .gallery-item {
   display: block;
   width: 100%;
   padding: 0;
   border: 6px solid var(--white);
-  border-radius: 22px;
+  border-radius: 18px;
   overflow: hidden;
   background: var(--white);
-  box-shadow: 0 14px 30px rgba(19, 41, 75, 0.16);
+  box-shadow: 0 6px 18px rgba(23, 50, 75, 0.12);
   aspect-ratio: 4 / 3;
   cursor: zoom-in;
   transition: transform 0.3s, box-shadow 0.3s;
@@ -572,24 +567,172 @@ button:focus-visible,
 }
 
 .gallery-item:hover {
-  transform: translateY(-5px) rotate(-1deg);
-  box-shadow: 0 22px 40px rgba(19, 41, 75, 0.25);
+  transform: translateY(-3px) rotate(-1deg);
+  box-shadow: 0 12px 24px rgba(23, 50, 75, 0.16);
 }
 
 .gallery-item:hover img {
   transform: scale(1.08);
 }
 
+.review-card {
+  position: relative;
+  height: 100%;
+  padding: 26px 24px 24px;
+  border: 1px solid rgba(23, 50, 75, 0.1);
+  border-radius: 20px;
+  background: var(--white);
+  width: 100%;
+}
+
+.review-quote {
+  position: absolute;
+  top: 16px;
+  right: 24px;
+  font-size: 1.6rem;
+  color: rgba(185, 84, 67, 0.4);
+}
+
+.review-stars {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 14px;
+  font-size: 1.05rem;
+  color: #a9741d;
+}
+
+.review-stars .bi-star {
+  color: #b8c2cc;
+}
+
+.review-text {
+  margin-bottom: 22px;
+  color: var(--navy);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.review-person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid #e3edf9;
+}
+
+.review-avatar {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  color: var(--ocean);
+  background: var(--sky);
+}
+
+.review-origin,
+.review-demo {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.review-origin {
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.review-demo {
+  color: var(--text);
+}
+
+.review-swiper .swiper-slide {
+  height: auto;
+  display: flex;
+}
+
+.review-controls {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.review-swiper.is-ready .review-controls {
+  display: flex;
+}
+
+.review-nav {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(23, 50, 75, 0.16);
+  border-radius: 12px;
+  color: var(--ocean);
+  background: var(--white);
+  font-size: 1.2rem;
+  transition: background 0.2s, color 0.2s;
+}
+
+.review-nav:hover:not(:disabled):not(.swiper-button-disabled) {
+  color: var(--white);
+  background: var(--ocean);
+}
+
+.review-nav:disabled,
+.review-nav.swiper-button-disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.review-pagination {
+  position: static;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  width: auto;
+}
+
+.review-pagination .swiper-pagination-bullet {
+  width: 44px;
+  height: 44px;
+  margin: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0;
+  background: transparent;
+  opacity: 1;
+}
+
+.review-pagination .swiper-pagination-bullet::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #b8c2cc;
+  transition: width 0.2s, border-radius 0.2s, background 0.2s;
+}
+
+.review-pagination .swiper-pagination-bullet-active::after {
+  width: 20px;
+  border-radius: 4px;
+  background: var(--ocean);
+}
+
 /* ---------- 10. Contact ---------- */
 .contact-info {
-  height: 100%;
-  padding: 36px;
-  border-radius: 28px;
+  padding: 24px;
+  border-radius: 22px;
   color: var(--white);
-  background:
-    radial-gradient(circle at 0% 100%, rgba(255, 194, 51, 0.4), transparent 45%),
-    linear-gradient(150deg, #ff9a3c, var(--coral) 60%, var(--pink));
-  box-shadow: 0 24px 48px rgba(255, 90, 79, 0.35);
+  background: var(--navy);
 }
 
 .contact-info h3 {
@@ -597,6 +740,13 @@ button:focus-visible,
   font-size: 1.6rem;
   font-weight: 800;
   margin-bottom: 24px;
+}
+
+.contact-tagline {
+  margin: 12px 0 16px;
+  color: var(--sun);
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .contact-list {
@@ -609,7 +759,7 @@ button:focus-visible,
   display: flex;
   align-items: center;
   gap: 16px;
-  margin-bottom: 22px;
+  margin-bottom: 14px;
   font-weight: 600;
 }
 
@@ -619,8 +769,8 @@ button:focus-visible,
 
 .contact-list i {
   flex-shrink: 0;
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -638,12 +788,48 @@ button:focus-visible,
   opacity: 0.9;
 }
 
+.contact-list .contact-hours {
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.45;
+  opacity: 1;
+}
+
+.contact-map {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 14px;
+}
+
+.contact-map iframe {
+  display: block;
+  width: 100%;
+  height: 140px;
+  border: 0;
+}
+
+.contact-map-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  margin-top: 4px;
+  color: var(--white);
+  text-underline-offset: 3px;
+}
+
+.contact-map-link:hover {
+  color: var(--sun);
+}
+
+.contact-map-link:focus-visible {
+  outline-color: var(--sun);
+}
+
 .contact-form {
-  padding: 36px;
-  border-radius: 28px;
+  padding: 32px;
+  border-radius: 22px;
   background: var(--white);
   border: 1px solid #e3edf9;
-  box-shadow: 0 24px 48px rgba(19, 41, 75, 0.14);
 }
 
 .contact-form h3 {
@@ -654,9 +840,13 @@ button:focus-visible,
 
 /* ---------- 11. Footer ---------- */
 .footer {
-  padding: 50px 0 30px;
+  padding: 50px 0 24px;
   color: rgba(255, 255, 255, 0.8);
-  background: linear-gradient(180deg, var(--navy), #0b1a33);
+  background: var(--navy);
+}
+
+.footer-main {
+  padding-bottom: 24px;
 }
 
 .footer-brand {
@@ -672,21 +862,67 @@ button:focus-visible,
 }
 
 .footer-tag {
-  margin-bottom: 20px;
+  margin: 0;
+}
+
+.footer-title {
+  margin-bottom: 12px;
+  color: var(--white);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-links a,
+.footer-links span {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: rgba(255, 255, 255, 0.84);
+  overflow-wrap: anywhere;
+}
+
+.footer-links a {
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
+  color: var(--sun);
+}
+
+.footer-bottom {
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .footer-copy {
   margin: 0;
   font-size: 0.85rem;
-  opacity: 0.7;
+  color: rgba(255, 255, 255, 0.72);
 }
 
 /* ---------- 12. Modal & Toast ---------- */
 .modal-content {
   border: none;
-  border-radius: 26px;
+  border-radius: 22px;
   overflow: hidden;
-  box-shadow: 0 30px 70px rgba(19, 41, 75, 0.4);
+  box-shadow: 0 24px 56px rgba(23, 50, 75, 0.3);
+}
+
+.btn-close {
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  padding: 14px;
+  background-size: 14px;
 }
 
 .modal-header {
@@ -714,14 +950,14 @@ button:focus-visible,
   width: 100%;
   max-height: 340px;
   object-fit: cover;
-  border-radius: 18px;
-  box-shadow: 0 14px 30px rgba(19, 41, 75, 0.22);
+  border-radius: 16px;
+  box-shadow: 0 8px 22px rgba(23, 50, 75, 0.16);
 }
 
 .info-chip {
   height: 100%;
   padding: 14px 16px;
-  border-radius: 16px;
+  border-radius: 12px;
   background: var(--sky);
 }
 
@@ -758,8 +994,8 @@ button:focus-visible,
 
 .fasilitas-list li {
   padding: 10px 14px;
-  border-radius: 12px;
-  background: #fff7e6;
+  border-radius: 10px;
+  background: var(--sky);
   font-weight: 500;
   font-size: 0.95rem;
 }
@@ -768,7 +1004,7 @@ button:focus-visible,
   content: "\F26A";
   font-family: "bootstrap-icons";
   margin-right: 8px;
-  color: var(--coral);
+  color: var(--ocean);
 }
 
 .galeri-caption {
@@ -780,17 +1016,17 @@ button:focus-visible,
 
 .toast {
   border: none;
-  border-radius: 16px;
-  box-shadow: 0 16px 36px rgba(19, 41, 75, 0.3);
+  border-radius: 14px;
+  box-shadow: 0 12px 28px rgba(23, 50, 75, 0.2);
 }
 
 .toast-icon {
   font-size: 1.3rem;
-  color: var(--ocean);
+  color: var(--ocean-dark);
 }
 
 .toast-icon.error {
-  color: var(--coral);
+  color: #a44839;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -806,9 +1042,9 @@ button:focus-visible,
   #mainNav .navbar-collapse {
     margin-top: 10px;
     padding: 14px;
-    border-radius: 20px;
-    background: rgba(19, 41, 75, 0.96);
-    box-shadow: 0 16px 30px rgba(0, 0, 0, 0.3);
+    border-radius: 16px;
+    background: rgba(23, 50, 75, 0.98);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
   }
 
   #mainNav.scrolled .nav-link {
@@ -826,13 +1062,17 @@ button:focus-visible,
 }
 
 @media (max-width: 767.98px) {
+  .row.g-5 {
+    --bs-gutter-x: 1.5rem;
+  }
+
   .hero {
     min-height: 92vh;
     padding: 110px 0 130px;
   }
 
   .hero h1 {
-    font-size: 2.2rem;
+    font-size: clamp(2.1rem, 7vw, 2.7rem);
   }
 
   .hero-sub {
@@ -844,11 +1084,7 @@ button:focus-visible,
   }
 
   .section {
-    padding: 64px 0;
-  }
-
-  .section-title {
-    font-size: 1.8rem;
+    padding: 60px 0;
   }
 
   .about-badge {
@@ -857,9 +1093,9 @@ button:focus-visible,
   }
 
   .booking-box {
-    margin-top: 56px;
+    margin-top: 48px;
     padding: 24px 18px;
-    border-radius: 24px;
+    border-radius: 20px;
   }
 
   .booking-intro h3 {
@@ -869,6 +1105,10 @@ button:focus-visible,
   .booking-form,
   .contact-form,
   .contact-info {
+    padding: 22px 18px;
+  }
+
+  .review-card {
     padding: 22px 18px;
   }
 

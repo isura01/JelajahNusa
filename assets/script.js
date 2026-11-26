@@ -1,3 +1,16 @@
+/* =========================================================
+   JelajahNusa - script.js
+   Isi:
+   1. Data paket wisata
+   2. Fungsi bantuan (format rupiah, notifikasi, cek email)
+   3. Navbar (efek scroll & menu HP)
+   4. Modal detail paket + tombol Pesan Paket
+   5. Form booking (validasi + estimasi total)
+   6. Form kontak (validasi)
+   7. Galeri foto
+   8. Carousel ulasan (Swiper)
+   ========================================================= */
+
 /* ---------- 1. Data paket wisata ---------- */
 var dataPaket = {
   bali: {
@@ -6,8 +19,16 @@ var dataPaket = {
     durasi: "3 Hari 2 Malam",
     harga: 2450000,
     foto: "assets/images/bali.jpg",
-    deskripsi: "Nikmati pantai berpasir, pura-pura bersejarah, dan budaya Bali yang hangat. Perjalanan ditutup dengan menyaksikan sunset yang menawan di tepi pantai.",
-    fasilitas: ["Transportasi selama tour", "Hotel 2 malam", "Tiket masuk wisata", "Pemandu berpengalaman", "Sarapan setiap pagi", "Dokumentasi foto"]
+    deskripsi:
+      "Nikmati pantai berpasir, pura-pura bersejarah, dan budaya Bali yang hangat. Perjalanan ditutup dengan menyaksikan sunset yang menawan di tepi pantai.",
+    fasilitas: [
+      "Transportasi selama tour",
+      "Hotel 2 malam",
+      "Tiket masuk wisata",
+      "Pemandu berpengalaman",
+      "Sarapan setiap pagi",
+      "Dokumentasi foto",
+    ],
   },
   bromo: {
     nama: "Bromo Sunrise Trip",
@@ -15,8 +36,16 @@ var dataPaket = {
     durasi: "2 Hari 1 Malam",
     harga: 1350000,
     foto: "assets/images/bromo.jpg",
-    deskripsi: "Berangkat dini hari untuk melihat matahari terbit dari Penanjakan, lalu menyusuri lautan pasir menuju kawah Gunung Bromo.",
-    fasilitas: ["Transportasi jeep Bromo", "Penginapan 1 malam", "Tiket masuk TNBTS", "Pemandu lokal", "Sarapan", "Jaket dan masker"]
+    deskripsi:
+      "Berangkat dini hari untuk melihat matahari terbit dari Penanjakan, lalu menyusuri lautan pasir menuju kawah Gunung Bromo.",
+    fasilitas: [
+      "Transportasi jeep Bromo",
+      "Penginapan 1 malam",
+      "Tiket masuk TNBTS",
+      "Pemandu lokal",
+      "Sarapan",
+      "Jaket dan masker",
+    ],
   },
   rajaampat: {
     nama: "Raja Ampat Discovery",
@@ -24,8 +53,16 @@ var dataPaket = {
     durasi: "4 Hari 3 Malam",
     harga: 5750000,
     foto: "assets/images/raja-ampat.jpg",
-    deskripsi: "Island hopping ke gugusan pulau karst, lalu snorkeling di antara terumbu karang dan ikan warna-warni yang menjadi daya tarik utama Raja Ampat.",
-    fasilitas: ["Transfer pelabuhan", "Homestay 3 malam", "Perahu island hopping", "Peralatan snorkeling", "Pemandu lokal", "Makan 3 kali sehari"]
+    deskripsi:
+      "Island hopping ke gugusan pulau karst, lalu snorkeling di antara terumbu karang dan ikan warna-warni yang menjadi daya tarik utama Raja Ampat.",
+    fasilitas: [
+      "Transfer pelabuhan",
+      "Homestay 3 malam",
+      "Perahu island hopping",
+      "Peralatan snorkeling",
+      "Pemandu lokal",
+      "Makan 3 kali sehari",
+    ],
   },
   labuanbajo: {
     nama: "Labuan Bajo Explorer",
@@ -33,9 +70,17 @@ var dataPaket = {
     durasi: "3 Hari 2 Malam",
     harga: 3950000,
     foto: "assets/images/labuan-bajo.jpg",
-    deskripsi: "Kunjungi Pulau Komodo, berlayar di antara pulau-pulau eksotis, dan nikmati pemandangan laut dari atas bukit saat matahari terbenam.",
-    fasilitas: ["Kapal sailing", "Hotel 2 malam", "Tiket Taman Nasional Komodo", "Pemandu berpengalaman", "Makan di atas kapal", "Transfer bandara"]
-  }
+    deskripsi:
+      "Kunjungi Pulau Komodo, berlayar di antara pulau-pulau eksotis, dan nikmati pemandangan laut dari atas bukit saat matahari terbenam.",
+    fasilitas: [
+      "Kapal sailing",
+      "Hotel 2 malam",
+      "Tiket Taman Nasional Komodo",
+      "Pemandu berpengalaman",
+      "Makan di atas kapal",
+      "Transfer bandara",
+    ],
+  },
 };
 
 /* ---------- 2. Fungsi bantuan ---------- */
@@ -62,7 +107,10 @@ function tampilkanNotif(pesan, jenis) {
     ikon.className = "bi bi-check-circle-fill toast-icon";
   }
 
-  var toast = bootstrap.Toast.getOrCreateInstance(document.getElementById("toastNotif"), { delay: 4500 });
+  var toast = bootstrap.Toast.getOrCreateInstance(
+    document.getElementById("toastNotif"),
+    { delay: 4500 },
+  );
   toast.show();
 }
 
@@ -118,8 +166,8 @@ for (var i = 0; i < semuaLink.length; i++) {
 /* ---------- 4. Modal detail paket ---------- */
 var modalPaketEl = document.getElementById("modalPaket");
 var modalPaket = new bootstrap.Modal(modalPaketEl);
-var paketTerpilih = "";       // menyimpan id paket yang sedang dibuka
-var pindahKeBooking = false;  // penanda: setelah modal tertutup, scroll ke form booking
+var paketTerpilih = ""; // menyimpan id paket yang sedang dibuka
+var pindahKeBooking = false; // penanda: setelah modal tertutup, scroll ke form booking
 
 function bukaDetailPaket(idPaket) {
   var paket = dataPaket[idPaket];
@@ -165,8 +213,15 @@ document.getElementById("btnPesanPaket").addEventListener("click", function () {
 modalPaketEl.addEventListener("hidden.bs.modal", function () {
   if (pindahKeBooking) {
     pindahKeBooking = false;
-    document.getElementById("booking").scrollIntoView({ behavior: "smooth", block: "center" });
-    tampilkanNotif("Paket " + dataPaket[paketTerpilih].nama + " dipilih. Lengkapi data booking Anda.", "sukses");
+    document
+      .getElementById("booking")
+      .scrollIntoView({ behavior: "smooth", block: "center" });
+    tampilkanNotif(
+      "Paket " +
+        dataPaket[paketTerpilih].nama +
+        " dipilih. Lengkapi data booking Anda.",
+      "sukses",
+    );
     document.getElementById("bkNama").focus({ preventScroll: true });
   }
 });
@@ -196,7 +251,14 @@ function hitungTotal() {
 
 document.getElementById("bkPaket").addEventListener("change", hitungTotal);
 document.getElementById("bkJumlah").addEventListener("input", hitungTotal);
-bersihkanSaatMengetik(["bkNama", "bkEmail", "bkTelepon", "bkPaket", "bkTanggal", "bkJumlah"]);
+bersihkanSaatMengetik([
+  "bkNama",
+  "bkEmail",
+  "bkTelepon",
+  "bkPaket",
+  "bkTanggal",
+  "bkJumlah",
+]);
 
 formBooking.addEventListener("submit", function (event) {
   event.preventDefault();
@@ -220,7 +282,11 @@ formBooking.addEventListener("submit", function (event) {
     tandaiSalah("bkEmail", "errBkEmail", "Email wajib diisi.");
     valid = false;
   } else if (!emailValid(email)) {
-    tandaiSalah("bkEmail", "errBkEmail", "Format email tidak valid. Contoh: nama@email.com");
+    tandaiSalah(
+      "bkEmail",
+      "errBkEmail",
+      "Format email tidak valid. Contoh: nama@email.com",
+    );
     valid = false;
   } else {
     tandaiBenar("bkEmail");
@@ -230,7 +296,11 @@ formBooking.addEventListener("submit", function (event) {
     tandaiSalah("bkTelepon", "errBkTelepon", "Nomor telepon wajib diisi.");
     valid = false;
   } else if (!/^[0-9+]{9,15}$/.test(telepon)) {
-    tandaiSalah("bkTelepon", "errBkTelepon", "Nomor telepon harus 9-15 digit angka.");
+    tandaiSalah(
+      "bkTelepon",
+      "errBkTelepon",
+      "Nomor telepon harus 9-15 digit angka.",
+    );
     valid = false;
   } else {
     tandaiBenar("bkTelepon");
@@ -244,17 +314,29 @@ formBooking.addEventListener("submit", function (event) {
   }
 
   if (tgl === "") {
-    tandaiSalah("bkTanggal", "errBkTanggal", "Tanggal keberangkatan wajib diisi.");
+    tandaiSalah(
+      "bkTanggal",
+      "errBkTanggal",
+      "Tanggal keberangkatan wajib diisi.",
+    );
     valid = false;
   } else if (tgl < teksHariIni) {
-    tandaiSalah("bkTanggal", "errBkTanggal", "Tanggal tidak boleh sebelum hari ini.");
+    tandaiSalah(
+      "bkTanggal",
+      "errBkTanggal",
+      "Tanggal tidak boleh sebelum hari ini.",
+    );
     valid = false;
   } else {
     tandaiBenar("bkTanggal");
   }
 
   if (isNaN(jumlah) || jumlah < 1 || jumlah > 20) {
-    tandaiSalah("bkJumlah", "errBkJumlah", "Jumlah peserta antara 1 sampai 20 orang.");
+    tandaiSalah(
+      "bkJumlah",
+      "errBkJumlah",
+      "Jumlah peserta antara 1 sampai 20 orang.",
+    );
     valid = false;
   } else {
     tandaiBenar("bkJumlah");
@@ -262,11 +344,25 @@ formBooking.addEventListener("submit", function (event) {
 
   if (valid) {
     var total = formatRupiah(dataPaket[paket].harga * jumlah);
-    tampilkanNotif("Terima kasih, " + nama + "! Pemesanan " + dataPaket[paket].nama + " untuk " + jumlah + " orang (" + total + ") berhasil disimulasikan.", "sukses");
+    tampilkanNotif(
+      "Terima kasih, " +
+        nama +
+        "! Pemesanan " +
+        dataPaket[paket].nama +
+        " untuk " +
+        jumlah +
+        " orang (" +
+        total +
+        ") berhasil disimulasikan.",
+      "sukses",
+    );
     formBooking.reset();
     hitungTotal();
   } else {
-    tampilkanNotif("Data booking belum lengkap. Periksa kolom yang ditandai merah.", "error");
+    tampilkanNotif(
+      "Data booking belum lengkap. Periksa kolom yang ditandai merah.",
+      "error",
+    );
   }
 });
 
@@ -294,7 +390,11 @@ formKontak.addEventListener("submit", function (event) {
     tandaiSalah("ktEmail", "errKtEmail", "Email tidak boleh kosong.");
     valid = false;
   } else if (!emailValid(email)) {
-    tandaiSalah("ktEmail", "errKtEmail", "Format email tidak valid. Contoh: nama@email.com");
+    tandaiSalah(
+      "ktEmail",
+      "errKtEmail",
+      "Format email tidak valid. Contoh: nama@email.com",
+    );
     valid = false;
   } else {
     tandaiBenar("ktEmail");
@@ -315,10 +415,16 @@ formKontak.addEventListener("submit", function (event) {
   }
 
   if (valid) {
-    tampilkanNotif("Pesan berhasil dikirim (simulasi). Tim JelajahNusa akan segera menghubungi Anda.", "sukses");
+    tampilkanNotif(
+      "Pesan berhasil dikirim (simulasi). Tim JelajahNusa akan segera menghubungi Anda.",
+      "sukses",
+    );
     formKontak.reset();
   } else {
-    tampilkanNotif("Pesan belum terkirim. Periksa kolom yang ditandai merah.", "error");
+    tampilkanNotif(
+      "Pesan belum terkirim. Periksa kolom yang ditandai merah.",
+      "error",
+    );
   }
 });
 
@@ -335,4 +441,41 @@ for (var k = 0; k < itemGaleri.length; k++) {
     document.getElementById("galeriCaption").textContent = keterangan;
     modalGaleri.show();
   });
+}
+
+/* ---------- 8. Carousel ulasan ---------- */
+var reviewSwiperEl = document.querySelector(".review-swiper");
+
+if (reviewSwiperEl && typeof Swiper !== "undefined") {
+  new Swiper(reviewSwiperEl, {
+    slidesPerView: 1,
+    spaceBetween: 16,
+    grabCursor: true,
+    watchOverflow: true,
+    keyboard: {
+      enabled: true,
+      onlyInViewport: true,
+    },
+    navigation: {
+      nextEl: ".review-next",
+      prevEl: ".review-prev",
+    },
+    pagination: {
+      el: ".review-pagination",
+      clickable: true,
+    },
+    a11y: {
+      enabled: true,
+      prevSlideMessage: "Ulasan sebelumnya",
+      nextSlideMessage: "Ulasan berikutnya",
+      firstSlideMessage: "Ini ulasan pertama",
+      lastSlideMessage: "Ini ulasan terakhir",
+      paginationBulletMessage: "Pindah ke ulasan {{index}}",
+    },
+    breakpoints: {
+      576: { slidesPerView: 2, spaceBetween: 20 },
+      992: { slidesPerView: 3, spaceBetween: 24 },
+    },
+  });
+  reviewSwiperEl.classList.add("is-ready");
 }
