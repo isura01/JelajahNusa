@@ -12,7 +12,7 @@
    9. Gallery & Ulasan
    10. Contact
    11. Footer
-   12. Modal & Toast
+   12. Modal & Toast (termasuk modal galeri)
    13. Responsive (smartphone)
    ========================================================= */
 
@@ -605,6 +605,17 @@ button:focus-visible,
   color: #b8c2cc;
 }
 
+.review-location {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 10px;
+  color: var(--ocean);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
 .review-text {
   margin-bottom: 22px;
   color: var(--navy);
@@ -692,39 +703,16 @@ button:focus-visible,
   cursor: not-allowed;
 }
 
+/* Penomoran ulasan, contoh: 1 / 8 */
 .review-pagination {
   position: static;
+  width: auto;
+  min-width: 72px;
   display: flex;
   align-items: center;
-  gap: 2px;
-  width: auto;
-}
-
-.review-pagination .swiper-pagination-bullet {
-  width: 44px;
-  height: 44px;
-  margin: 0 !important;
-  display: inline-flex;
-  align-items: center;
   justify-content: center;
-  border-radius: 0;
-  background: transparent;
-  opacity: 1;
-}
-
-.review-pagination .swiper-pagination-bullet::after {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #b8c2cc;
-  transition: width 0.2s, border-radius 0.2s, background 0.2s;
-}
-
-.review-pagination .swiper-pagination-bullet-active::after {
-  width: 20px;
-  border-radius: 4px;
-  background: var(--ocean);
+  font-weight: 700;
+  color: var(--navy);
 }
 
 /* ---------- 10. Contact ---------- */
@@ -1007,11 +995,135 @@ button:focus-visible,
   color: var(--ocean);
 }
 
-.galeri-caption {
-  margin: 12px 0 4px;
-  text-align: center;
+/* Modal galeri */
+.galeri-modal {
+  position: relative;
+  color: var(--white);
+  background: #10243a;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.galeri-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 5;
+  border-radius: 50%;
+  background-color: rgba(16, 36, 58, 0.65);
+  opacity: 1;
+}
+
+.galeri-foto {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.galeri-body {
+  padding: 20px 26px 22px;
+}
+
+.galeri-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.galeri-pill {
+  padding: 4px 14px;
+  border-radius: 50px;
+  font-size: 0.85rem;
   font-weight: 600;
+  color: var(--sun);
+  background: rgba(242, 196, 109, 0.16);
+}
+
+.galeri-count {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.galeri-judul {
+  margin-bottom: 6px;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
+  color: var(--white);
+}
+
+.galeri-kategori {
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.galeri-desk {
+  margin-bottom: 18px;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.galeri-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.galeri-lokasi {
+  margin: 0;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.galeri-lokasi i {
+  color: var(--sun);
+}
+
+.galeri-nav {
+  display: flex;
+  gap: 10px;
+}
+
+.galeri-btn {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 50%;
+  color: var(--white);
+  background: transparent;
+  font-size: 1.1rem;
+  transition: background 0.2s, color 0.2s;
+}
+
+.galeri-btn:hover {
   color: var(--navy);
+  background: var(--white);
+}
+
+.galeri-link {
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  color: var(--white);
+  background: transparent;
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+
+.galeri-link:hover {
+  color: var(--sun);
+  text-decoration: underline;
+}
+
+.galeri-modal button:focus-visible {
+  outline-color: var(--sun);
 }
 
 .toast {
@@ -1121,5 +1233,14 @@ button:focus-visible,
   .modal-footer {
     padding-left: 18px;
     padding-right: 18px;
+  }
+
+  .galeri-body {
+    padding: 18px;
+  }
+
+  .galeri-footer {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }

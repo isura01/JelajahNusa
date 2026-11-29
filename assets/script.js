@@ -7,7 +7,7 @@
    4. Modal detail paket + tombol Pesan Paket
    5. Form booking (validasi + estimasi total)
    6. Form kontak (validasi)
-   7. Galeri foto
+   7. Galeri foto (modal dengan teks, panah, dan tombol Jelajahi)
    8. Carousel ulasan (Swiper)
    ========================================================= */
 
@@ -18,7 +18,7 @@ var dataPaket = {
     destinasi: "Bali",
     durasi: "3 Hari 2 Malam",
     harga: 2450000,
-    foto: "assets/images/bali.jpg",
+    foto: "assets/images/bali-escape.jpg",
     deskripsi:
       "Nikmati pantai berpasir, pura-pura bersejarah, dan budaya Bali yang hangat. Perjalanan ditutup dengan menyaksikan sunset yang menawan di tepi pantai.",
     fasilitas: [
@@ -35,7 +35,7 @@ var dataPaket = {
     destinasi: "Bromo, Jawa Timur",
     durasi: "2 Hari 1 Malam",
     harga: 1350000,
-    foto: "assets/images/bromo.jpg",
+    foto: "assets/images/bromo-trip.jpg",
     deskripsi:
       "Berangkat dini hari untuk melihat matahari terbit dari Penanjakan, lalu menyusuri lautan pasir menuju kawah Gunung Bromo.",
     fasilitas: [
@@ -52,7 +52,7 @@ var dataPaket = {
     destinasi: "Raja Ampat, Papua Barat Daya",
     durasi: "4 Hari 3 Malam",
     harga: 5750000,
-    foto: "assets/images/raja-ampat.jpg",
+    foto: "assets/images/raja-ampat-d.jpg",
     deskripsi:
       "Island hopping ke gugusan pulau karst, lalu snorkeling di antara terumbu karang dan ikan warna-warni yang menjadi daya tarik utama Raja Ampat.",
     fasilitas: [
@@ -69,7 +69,7 @@ var dataPaket = {
     destinasi: "Labuan Bajo, Nusa Tenggara Timur",
     durasi: "3 Hari 2 Malam",
     harga: 3950000,
-    foto: "assets/images/labuan-bajo.jpg",
+    foto: "assets/images/labuan-bajo-e.jpg",
     deskripsi:
       "Kunjungi Pulau Komodo, berlayar di antara pulau-pulau eksotis, dan nikmati pemandangan laut dari atas bukit saat matahari terbenam.",
     fasilitas: [
@@ -429,19 +429,135 @@ formKontak.addEventListener("submit", function (event) {
 });
 
 /* ---------- 7. Galeri foto ---------- */
-var modalGaleri = new bootstrap.Modal(document.getElementById("modalGaleri"));
-var itemGaleri = document.getElementsByClassName("gallery-item");
 
+// Urutan data harus sama dengan urutan foto gallery-01 s.d. gallery-06
+var dataGaleri = [
+  {
+    foto: "assets/images/gallery-01.jpg",
+    judul: "Mengejar Matahari Terbit",
+    destinasi: "Bromo",
+    kategori: "Bromo · Matahari Terbit",
+    lokasi: "Gunung Bromo, Jawa Timur",
+    deskripsi:
+      "Saksikan indahnya matahari terbit di atas Gunung Bromo. Cahaya keemasan pagi hari perlahan menyingkap lanskap pegunungan yang memukau, menciptakan pengalaman yang tak terlupakan.",
+  },
+  {
+    foto: "assets/images/gallery-02.jpg",
+    judul: "Menyusuri Lautan Pasir",
+    destinasi: "Bromo",
+    kategori: "Bromo · Petualangan",
+    lokasi: "Lautan Pasir, Jawa Timur",
+    deskripsi:
+      "Jelajahi hamparan lautan pasir yang mengelilingi Gunung Bromo. Nikmati lanskap vulkanik yang unik dan temukan keindahan alam Indonesia.",
+  },
+  {
+    foto: "assets/images/gallery-03.jpg",
+    judul: "Surga di Atas Samudra",
+    destinasi: "Raja Ampat",
+    kategori: "Raja Ampat · Alam",
+    lokasi: "Kepulauan Wayag, Papua Barat Daya",
+    deskripsi:
+      "Temukan pulau-pulau Raja Ampat yang spektakuler, tempat air sejernih kristal bertemu formasi batu kapur yang megah. Surga bagi pencinta alam dan penjelajah lautan.",
+  },
+  {
+    foto: "assets/images/gallery-04.jpg",
+    judul: "Di Bawah Birunya Laut",
+    destinasi: "Raja Ampat",
+    kategori: "Raja Ampat · Bawah Laut",
+    lokasi: "Raja Ampat, Papua Barat Daya",
+    deskripsi:
+      "Rasakan keindahan bawah laut Raja Ampat. Jelajahi terumbu karang warna-warni dan temukan kehidupan laut luar biasa yang tersembunyi di bawah permukaan.",
+  },
+  {
+    foto: "assets/images/gallery-05.jpg",
+    judul: "Pemandangan yang Layak Ditempuh",
+    destinasi: "Labuan Bajo",
+    kategori: "Labuan Bajo · Eksplorasi",
+    lokasi: "Pulau Padar, Nusa Tenggara Timur",
+    deskripsi:
+      "Capai titik pandang terkenal di Pulau Padar dan kagumi perbukitannya yang spektakuler serta pantai tiga warnanya. Destinasi luar biasa untuk petualangan dan fotografi.",
+  },
+  {
+    foto: "assets/images/gallery-06.jpg",
+    judul: "Momen Emas di Bali",
+    destinasi: "Bali",
+    kategori: "Bali · Bersantai",
+    lokasi: "Uluwatu, Bali",
+    deskripsi:
+      "Akhiri perjalanan Anda di Bali dengan matahari terbenam yang indah di sepanjang pantai. Nikmati suasana yang tenang, pemandangan laut yang memukau, dan panorama tropis yang tak terlupakan.",
+  },
+];
+
+var modalGaleriEl = document.getElementById("modalGaleri");
+var modalGaleri = new bootstrap.Modal(modalGaleriEl);
+var itemGaleri = document.getElementsByClassName("gallery-item");
+var galeriAktif = 0; // nomor foto yang sedang tampil (mulai dari 0)
+var pindahKeDestinasi = false; // penanda: setelah modal tertutup, scroll ke Destinations
+
+// Menampilkan satu foto beserta teksnya ke dalam modal
+function tampilkanGaleri(nomor) {
+  var total = dataGaleri.length;
+
+  // kalau lewat batas, kembali ke awal / akhir
+  if (nomor < 0) {
+    nomor = total - 1;
+  }
+  if (nomor >= total) {
+    nomor = 0;
+  }
+  galeriAktif = nomor;
+
+  var data = dataGaleri[nomor];
+  document.getElementById("galeriFoto").src = data.foto;
+  document.getElementById("galeriFoto").alt = data.judul + " - " + data.lokasi;
+  document.getElementById("galeriPill").textContent = data.destinasi;
+  document.getElementById("galeriNomor").textContent =
+    ("0" + (nomor + 1)).slice(-2) + " / " + ("0" + total).slice(-2);
+  document.getElementById("galeriJudul").textContent = data.judul;
+  document.getElementById("galeriKategori").textContent = data.kategori;
+  document.getElementById("galeriDeskripsi").textContent = data.deskripsi;
+  document.getElementById("galeriLokasi").textContent = data.lokasi;
+}
+
+// Klik foto di galeri -> buka modal
 for (var k = 0; k < itemGaleri.length; k++) {
   itemGaleri[k].addEventListener("click", function () {
-    var foto = this.getAttribute("data-img");
-    var keterangan = this.getAttribute("data-caption");
-    document.getElementById("galeriFoto").src = foto;
-    document.getElementById("galeriFoto").alt = keterangan;
-    document.getElementById("galeriCaption").textContent = keterangan;
+    tampilkanGaleri(parseInt(this.getAttribute("data-index"), 10));
     modalGaleri.show();
   });
 }
+
+// Tombol panah kiri dan kanan
+document.getElementById("galeriPrev").addEventListener("click", function () {
+  tampilkanGaleri(galeriAktif - 1);
+});
+document.getElementById("galeriNext").addEventListener("click", function () {
+  tampilkanGaleri(galeriAktif + 1);
+});
+
+// Keyboard: panah kiri / kanan saat modal terbuka
+modalGaleriEl.addEventListener("keydown", function (event) {
+  if (event.key === "ArrowLeft") {
+    tampilkanGaleri(galeriAktif - 1);
+  } else if (event.key === "ArrowRight") {
+    tampilkanGaleri(galeriAktif + 1);
+  }
+});
+
+// Tombol "Jelajahi Indonesia": tutup modal lalu scroll ke Destinations
+document.getElementById("galeriJelajah").addEventListener("click", function () {
+  pindahKeDestinasi = true;
+  modalGaleri.hide();
+});
+
+modalGaleriEl.addEventListener("hidden.bs.modal", function () {
+  if (pindahKeDestinasi) {
+    pindahKeDestinasi = false;
+    document
+      .getElementById("destinations")
+      .scrollIntoView({ behavior: "smooth" });
+  }
+});
 
 /* ---------- 8. Carousel ulasan ---------- */
 var reviewSwiperEl = document.querySelector(".review-swiper");
@@ -462,7 +578,7 @@ if (reviewSwiperEl && typeof Swiper !== "undefined") {
     },
     pagination: {
       el: ".review-pagination",
-      clickable: true,
+      type: "fraction",
     },
     a11y: {
       enabled: true,
@@ -470,7 +586,6 @@ if (reviewSwiperEl && typeof Swiper !== "undefined") {
       nextSlideMessage: "Ulasan berikutnya",
       firstSlideMessage: "Ini ulasan pertama",
       lastSlideMessage: "Ini ulasan terakhir",
-      paginationBulletMessage: "Pindah ke ulasan {{index}}",
     },
     breakpoints: {
       576: { slidesPerView: 2, spaceBetween: 20 },
