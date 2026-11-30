@@ -6,7 +6,7 @@
    3. Navbar
    4. Hero (Home)
    5. Section umum
-   6. About
+   6. About + Kenapa Memilih Kami
    7. Destinations
    8. Packages + Booking
    9. Gallery & Ulasan
@@ -131,6 +131,11 @@ button:focus-visible,
   color: var(--white);
 }
 
+.navbar-brand:hover,
+.navbar-brand:focus {
+  color: var(--white);
+}
+
 .navbar-brand i {
   color: var(--sun);
 }
@@ -155,7 +160,9 @@ button:focus-visible,
   background: var(--sun);
 }
 
-#mainNav.scrolled .navbar-brand {
+#mainNav.scrolled .navbar-brand,
+#mainNav.scrolled .navbar-brand:hover,
+#mainNav.scrolled .navbar-brand:focus {
   color: var(--navy);
 }
 
@@ -213,6 +220,11 @@ button:focus-visible,
   line-height: 1.1;
   margin-bottom: 20px;
   text-shadow: 0 2px 14px rgba(0, 0, 0, 0.28);
+}
+
+/* kata JelajahNusa memakai warna kuning yang sama dengan ikon logo di navbar */
+.hero-brand {
+  color: var(--sun);
 }
 
 .hero-sub {
@@ -346,6 +358,60 @@ button:focus-visible,
 .icon-orange { background: var(--ocean); }
 .icon-pink,
 .icon-yellow { background: var(--coral); }
+
+/* Kenapa Memilih Kami */
+.why {
+  background: linear-gradient(160deg, var(--navy) 0%, #0f2a42 100%);
+}
+
+.why .section-title {
+  color: var(--white);
+}
+
+.why .section-text {
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.why-card {
+  height: 100%;
+  padding: 28px 24px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  transition: transform 0.25s, background 0.25s;
+}
+
+.why-card:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.why-icon {
+  width: 56px;
+  height: 56px;
+  margin-bottom: 18px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  color: var(--navy);
+  background: var(--sun);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.why-card h3 {
+  margin-bottom: 8px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.why-card p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.84);
+}
 
 /* ---------- 7. Destinations ---------- */
 .dest-card {
@@ -606,14 +672,14 @@ button:focus-visible,
 }
 
 .review-location {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin: 0 0 10px;
-  color: var(--ocean);
+  margin-bottom: 10px;
   font-size: 0.85rem;
-  font-weight: 700;
-  line-height: 1.4;
+  font-weight: 600;
+  color: var(--ocean-dark);
+}
+
+.review-location i {
+  color: var(--coral);
 }
 
 .review-text {
@@ -645,7 +711,7 @@ button:focus-visible,
 }
 
 .review-origin,
-.review-demo {
+.review-role {
   margin: 0;
   font-size: 0.85rem;
   line-height: 1.4;
@@ -656,7 +722,7 @@ button:focus-visible,
   color: var(--navy);
 }
 
-.review-demo {
+.review-role {
   color: var(--text);
 }
 
@@ -717,48 +783,50 @@ button:focus-visible,
 
 /* ---------- 10. Contact ---------- */
 .contact-info {
-  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 32px;
   border-radius: 22px;
   color: var(--white);
   background: var(--navy);
+  box-shadow: 0 16px 36px rgba(23, 50, 75, 0.18);
 }
 
 .contact-info h3 {
-  color: var(--white);
+  margin-bottom: 22px;
   font-size: 1.6rem;
   font-weight: 800;
-  margin-bottom: 24px;
-}
-
-.contact-tagline {
-  margin: 12px 0 16px;
-  color: var(--sun);
-  font-weight: 600;
-  line-height: 1.4;
+  color: var(--white);
 }
 
 .contact-list {
   list-style: none;
   padding: 0;
-  margin: 0;
+  margin: 0 0 24px;
 }
 
 .contact-list li {
   display: flex;
   align-items: center;
   gap: 16px;
-  margin-bottom: 14px;
-  font-weight: 600;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.contact-list li:first-child {
+  padding-top: 0;
 }
 
 .contact-list li:last-child {
-  margin-bottom: 0;
+  border-bottom: 0;
+  padding-bottom: 0;
 }
 
 .contact-list i {
   flex-shrink: 0;
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -769,38 +837,45 @@ button:focus-visible,
   box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
 }
 
-.contact-list span {
+.contact-label {
   display: block;
   font-size: 0.82rem;
   font-weight: 500;
-  opacity: 0.9;
+  color: rgba(255, 255, 255, 0.74);
 }
 
-.contact-list .contact-hours {
-  font-size: 0.88rem;
-  font-weight: 600;
-  line-height: 1.45;
-  opacity: 1;
-}
-
-.contact-map {
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: 14px;
-}
-
-.contact-map iframe {
+.contact-value {
   display: block;
-  width: 100%;
-  height: 140px;
-  border: 0;
+  font-weight: 600;
+  color: var(--white);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+a.contact-value:hover,
+a.contact-value:focus-visible {
+  color: var(--sun);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contact-note {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.contact-tagline {
+  margin: 0 0 4px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--sun);
 }
 
 .contact-map-link {
   display: inline-flex;
   min-height: 44px;
   align-items: center;
-  margin-top: 4px;
   color: var(--white);
   text-underline-offset: 3px;
 }
@@ -809,7 +884,8 @@ button:focus-visible,
   color: var(--sun);
 }
 
-.contact-map-link:focus-visible {
+.contact-map-link:focus-visible,
+.contact-info a:focus-visible {
   outline-color: var(--sun);
 }
 
@@ -828,21 +904,21 @@ button:focus-visible,
 
 /* ---------- 11. Footer ---------- */
 .footer {
-  padding: 50px 0 24px;
+  padding: 56px 0 24px;
   color: rgba(255, 255, 255, 0.8);
   background: var(--navy);
 }
 
 .footer-main {
-  padding-bottom: 24px;
+  padding-bottom: 28px;
 }
 
 .footer-brand {
-  margin-bottom: 4px;
+  margin-bottom: 6px;
   font-family: "Bricolage Grotesque", sans-serif;
   font-size: 1.7rem;
   font-weight: 800;
-  color: var(--white);
+  color: var(--sun);
 }
 
 .footer-brand i {
@@ -850,7 +926,16 @@ button:focus-visible,
 }
 
 .footer-tag {
+  margin-bottom: 12px;
+  font-weight: 600;
+  color: var(--sun);
+}
+
+.footer-about {
   margin: 0;
+  max-width: 300px;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .footer-title {
@@ -872,8 +957,14 @@ button:focus-visible,
   display: inline-flex;
   min-height: 44px;
   align-items: center;
+  gap: 10px;
   color: rgba(255, 255, 255, 0.84);
   overflow-wrap: anywhere;
+}
+
+.footer-links i {
+  flex-shrink: 0;
+  color: var(--sun);
 }
 
 .footer-links a {
@@ -883,6 +974,33 @@ button:focus-visible,
 
 .footer-links a:hover,
 .footer-links a:focus-visible {
+  color: var(--sun);
+}
+
+.footer-map {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 14px;
+}
+
+.footer-map iframe {
+  display: block;
+  width: 100%;
+  height: 170px;
+  border: 0;
+}
+
+.footer-map-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  margin-top: 4px;
+  color: var(--white);
+  text-underline-offset: 3px;
+}
+
+.footer-map-link:hover,
+.footer-map-link:focus-visible {
   color: var(--sun);
 }
 
@@ -998,8 +1116,9 @@ button:focus-visible,
 /* Modal galeri */
 .galeri-modal {
   position: relative;
+  --galeri-modal-bg: #10243a;
   color: var(--white);
-  background: #10243a;
+  background: var(--galeri-modal-bg);
   border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
@@ -1009,8 +1128,19 @@ button:focus-visible,
   right: 14px;
   z-index: 5;
   border-radius: 50%;
-  background-color: rgba(16, 36, 58, 0.65);
+  background-color: #10243a;
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'><path d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414z'/></svg>");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 14px;
+  filter: none;
   opacity: 1;
+}
+
+.galeri-close:hover,
+.galeri-close:focus {
+  opacity: 1;
+  background-color: #1a3a5a;
 }
 
 .galeri-foto {
@@ -1064,16 +1194,16 @@ button:focus-visible,
 }
 
 .galeri-footer {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
   gap: 12px;
   padding-top: 14px;
   border-top: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .galeri-lokasi {
+  justify-self: start;
   margin: 0;
   font-size: 0.9rem;
   color: rgba(255, 255, 255, 0.78);
@@ -1084,6 +1214,7 @@ button:focus-visible,
 }
 
 .galeri-nav {
+  justify-self: center;
   display: flex;
   gap: 10px;
 }
@@ -1108,12 +1239,14 @@ button:focus-visible,
 }
 
 .galeri-link {
+  justify-self: end;
   min-height: 44px;
   padding: 0;
   border: none;
   color: var(--white);
   background: transparent;
   font-weight: 700;
+  white-space: nowrap;
   text-underline-offset: 4px;
 }
 
@@ -1239,8 +1372,36 @@ button:focus-visible,
     padding: 18px;
   }
 
-  .galeri-footer {
-    flex-direction: column;
-    align-items: flex-start;
+  .why-card {
+    padding: 24px 20px;
   }
+
+  /* tautan footer jadi 2 kolom di HP supaya tidak terlalu panjang */
+  .footer-nav-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 12px;
+  }
+
+  .footer-map iframe {
+    height: 190px;
+  }
+
+  .galeri-footer {
+    grid-template-columns: 1fr;
+  }
+
+  .galeri-lokasi,
+  .galeri-link {
+    justify-self: start;
+  }
+
+  .galeri-nav {
+    justify-self: center;
+  }
+}
+
+/* fokus keyboard di footer agar terlihat jelas pada latar gelap */
+.footer a:focus-visible {
+  outline-color: var(--sun);
 }
