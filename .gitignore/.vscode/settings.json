@@ -1,4 +1,19 @@
 {
   "antigravity.enableInlineDiff": true,
-  "liveServer.settings.port": 5501
+  "liveServer.settings.port": 5501,
+  "claudeCode.environmentVariables": 
+  [
+    {
+      "name": "ANTHROPIC_BASE_URL",
+      "value": "http://localhost:20128"
+    },
+    {
+      "name": "ANTHROPIC_AUTH_TOKEN",
+      "value": "sk-64dedb188febe40f-wrnxlu-d43ebd29"
+    },
+    {
+      "name": "ANTHROPIC_MODEL",
+      "value": "my-combo"
+    }
+  ]
 }

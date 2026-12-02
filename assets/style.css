@@ -141,6 +141,7 @@ button:focus-visible,
 }
 
 #mainNav .nav-link {
+  position: relative;
   display: inline-flex;
   min-height: 44px;
   align-items: center;
@@ -160,6 +161,22 @@ button:focus-visible,
   background: var(--sun);
 }
 
+#mainNav .nav-link[href="#home"].active {
+  color: var(--white);
+  background: transparent;
+}
+
+#mainNav .nav-link[href="#home"].active::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 6px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: var(--sun);
+}
+
 #mainNav.scrolled .navbar-brand,
 #mainNav.scrolled .navbar-brand:hover,
 #mainNav.scrolled .navbar-brand:focus {
@@ -176,6 +193,11 @@ button:focus-visible,
 
 #mainNav.scrolled .nav-link.active {
   background: var(--sun);
+}
+
+#mainNav.scrolled .nav-link[href="#home"].active {
+  color: var(--navy);
+  background: transparent;
 }
 
 .navbar-toggler {
@@ -415,6 +437,9 @@ button:focus-visible,
 
 /* ---------- 7. Destinations ---------- */
 .dest-card {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
   height: 100%;
   overflow: hidden;
   border-radius: 20px;
@@ -445,6 +470,9 @@ button:focus-visible,
 }
 
 .dest-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   padding: 18px 20px 22px;
 }
 
@@ -468,6 +496,28 @@ button:focus-visible,
 .dest-loc i,
 .pack-dest i {
   color: var(--coral);
+}
+
+/* Rating dan tombol pada kartu destinasi */
+.dest-body .dest-rating {
+  margin-bottom: 8px;
+}
+
+.rating-stars {
+  margin-right: 6px;
+  color: #a9741d;
+}
+
+.rating-stars i {
+  margin-right: 1px;
+}
+
+.dest-body .dest-desc {
+  margin-bottom: 16px;
+}
+
+.dest-btn {
+  margin-top: auto;
 }
 
 /* ---------- 8. Packages ---------- */
@@ -1082,9 +1132,8 @@ a.contact-value:focus-visible {
 /* Modal galeri */
 .galeri-modal {
   position: relative;
-  --galeri-modal-bg: #10243a;
   color: var(--white);
-  background: var(--galeri-modal-bg);
+  background: #10243a;
   border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
@@ -1094,7 +1143,7 @@ a.contact-value:focus-visible {
   right: 14px;
   z-index: 5;
   border-radius: 50%;
-  background-color: #10243a;
+  background-color: #10243a; /* sama dengan latar modal */
   background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'><path d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414z'/></svg>");
   background-position: center;
   background-repeat: no-repeat;
@@ -1160,12 +1209,20 @@ a.contact-value:focus-visible {
 }
 
 .galeri-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+#modalGaleri .galeri-footer {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: 12px;
-  padding-top: 14px;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .galeri-lokasi {
@@ -1225,6 +1282,158 @@ a.contact-value:focus-visible {
   outline-color: var(--sun);
 }
 
+/* Modal detail destinasi (memakai gaya galeri-modal yang sama) */
+.galeri-modal .rating-stars {
+  color: var(--sun);
+}
+
+.dest-rating-modal {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.dest-rating-modal strong {
+  color: var(--white);
+}
+
+.dest-info {
+  margin-bottom: 18px;
+}
+
+.dest-info h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.dest-info p {
+  margin-bottom: 16px;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.dest-aktivitas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.dest-aktivitas li {
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.dest-aktivitas li::before {
+  content: "\F26A";
+  font-family: "bootstrap-icons";
+  margin-right: 8px;
+  color: var(--sun);
+}
+
+/* Modal detail pembayaran */
+.pay-kode {
+  font-size: 0.85rem;
+  color: var(--text);
+}
+
+.pay-kode strong {
+  color: var(--ocean-dark);
+}
+
+.payment-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 5;
+}
+
+#modalPembayaran .modal-header {
+  padding-right: 82px;
+}
+
+.pay-box {
+  height: 100%;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--sky);
+}
+
+.pay-box-title {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.pay-box-title i {
+  margin-right: 6px;
+  color: var(--ocean);
+}
+
+.pay-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pay-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.92rem;
+}
+
+.pay-list span {
+  color: var(--text);
+}
+
+.pay-list strong {
+  color: var(--navy);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.pay-summary {
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: #f8fbff;
+  border: 1px solid #d5e2f2;
+}
+
+.pay-summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.92rem;
+  margin-bottom: 8px;
+}
+
+.pay-summary-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #d5e2f2;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.pay-summary-total strong {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: 1.5rem;
+  color: var(--coral);
+}
+
 .toast {
   border: none;
   border-radius: 14px;
@@ -1258,6 +1467,15 @@ a.contact-value:focus-visible {
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
   }
 
+  #mainNav .nav-link {
+    display: flex;
+    width: 100%;
+  }
+
+  #mainNav .navbar-collapse .btn {
+    width: 100%;
+  }
+
   #mainNav.scrolled .nav-link {
     color: rgba(255, 255, 255, 0.92);
   }
@@ -1270,37 +1488,92 @@ a.contact-value:focus-visible {
   #mainNav.scrolled .nav-link.active {
     color: var(--navy);
   }
+
+  #mainNav .nav-link[href="#home"].active,
+  #mainNav.scrolled .nav-link[href="#home"].active {
+    color: var(--white);
+    background: transparent;
+    text-decoration: underline;
+    text-decoration-color: var(--sun);
+    text-decoration-thickness: 2.5px;
+    text-underline-offset: 6px;
+  }
+
+  #mainNav .nav-link[href="#home"].active::after {
+    display: none;
+  }
 }
 
 @media (max-width: 767.98px) {
   .row.g-5 {
     --bs-gutter-x: 1.5rem;
+    --bs-gutter-y: 2rem;
   }
 
   .hero {
-    min-height: 92vh;
-    padding: 110px 0 130px;
+    min-height: auto;
+    padding: 120px 0 96px;
+    text-align: center;
+    background:
+      linear-gradient(180deg, rgba(23, 50, 75, 0.74) 0%, rgba(23, 50, 75, 0.58) 100%),
+      url("images/hero.jpg") center / cover no-repeat;
   }
 
   .hero h1 {
-    font-size: clamp(2.1rem, 7vw, 2.7rem);
+    font-size: clamp(1.95rem, 6.8vw, 2.5rem);
+    margin: 0 auto 14px;
   }
 
   .hero-sub {
-    font-size: 1.05rem;
+    font-size: 1rem;
+    margin: 0 auto 24px;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+    gap: 10px;
   }
 
   .hero-buttons .btn {
     width: 100%;
   }
 
+  .hero-wave {
+    height: 60px;
+  }
+
   .section {
-    padding: 60px 0;
+    padding: 56px 0;
+  }
+
+  .section-head {
+    margin-bottom: 32px;
+  }
+
+  .section-title {
+    font-size: clamp(1.6rem, 6vw, 2rem);
+    margin-bottom: 10px;
+  }
+
+  .section-text {
+    font-size: 0.98rem;
+  }
+
+  .about-photo {
+    padding: 0 0 16px 16px;
   }
 
   .about-badge {
     right: 6px;
-    top: 16px;
+    top: 12px;
+    max-width: 190px;
+    padding: 10px 12px;
+    font-size: 0.82rem;
+  }
+
+  .about-content .section-title,
+  .about-content .section-text {
+    text-align: center;
   }
 
   .booking-box {
@@ -1309,14 +1582,40 @@ a.contact-value:focus-visible {
     border-radius: 20px;
   }
 
+  .booking-intro {
+    text-align: center;
+  }
+
   .booking-intro h3 {
     font-size: 1.6rem;
+  }
+
+  .booking-total {
+    margin-top: 16px;
+    padding: 14px 18px;
+  }
+
+  .booking-total strong {
+    font-size: 1.7rem;
   }
 
   .booking-form,
   .contact-form,
   .contact-info {
     padding: 22px 18px;
+  }
+
+  .contact-form .btn {
+    width: 100%;
+  }
+
+  .gallery-item {
+    border-width: 4px;
+    border-radius: 14px;
+  }
+
+  .gallery-item img {
+    border-radius: 10px;
   }
 
   .review-card {
@@ -1342,6 +1641,14 @@ a.contact-value:focus-visible {
     padding: 24px 20px;
   }
 
+  .footer {
+    padding: 44px 0 20px;
+  }
+
+  .footer-main {
+    padding-bottom: 20px;
+  }
+
   /* tautan footer jadi 2 kolom di HP supaya tidak terlalu panjang */
   .footer-nav-list {
     display: grid;
@@ -1349,17 +1656,26 @@ a.contact-value:focus-visible {
     column-gap: 12px;
   }
 
-  .galeri-footer {
+  #modalGaleri .galeri-footer {
     grid-template-columns: 1fr;
   }
 
-  .galeri-lokasi,
-  .galeri-link {
+  #modalGaleri .galeri-lokasi,
+  #modalGaleri .galeri-link {
     justify-self: start;
   }
 
-  .galeri-nav {
+  #modalGaleri .galeri-nav {
     justify-self: center;
+  }
+
+  .galeri-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .dest-aktivitas {
+    grid-template-columns: 1fr;
   }
 }
 

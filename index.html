@@ -27,7 +27,7 @@
   <link href="assets/style.css" rel="stylesheet">
 </head>
 
-<body data-bs-spy="scroll" data-bs-target="#menuNav" data-bs-root-margin="-40% 0px -55% 0px" tabindex="0">
+<body>
 
   <!-- ===================== NAVBAR ===================== -->
   <header>
@@ -63,7 +63,7 @@
         <div class="row">
           <div class="col-lg-8">
             <h1>Jelajahi Keindahan Indonesia Bersama <span class="hero-brand">JelajahNusa</span></h1>
-            <p class="hero-sub">Temukan pengalaman perjalanan yang berkesan, mulai dari pantai tropis, pegunungan, hingga kekayaan budaya Nusantara.</p>
+            <p class="hero-sub">Nikmati perjalanan berkesan dari pantai tropis, pegunungan, hingga kekayaan budaya Nusantara.</p>
             <div class="hero-buttons">
               <a href="#destinations" class="btn btn-sunset btn-lg">Explore Destinations</a>
               <a href="#packages" class="btn btn-glass btn-lg">View Packages</a>
@@ -90,9 +90,9 @@
               </div>
             </div>
           </div>
-          <div class="col-lg-7">
+          <div class="col-lg-7 about-content">
             <h2 class="section-title">Your Journey, Our Passion</h2>
-            <p class="section-text">JelajahNusa hadir untuk membantu wisatawan menjelajahi keindahan Indonesia melalui perjalanan yang nyaman, terencana, dan berkesan. Kami percaya setiap perjalanan memiliki cerita yang layak dikenang.</p>
+            <p class="section-text">JelajahNusa menghadirkan perjalanan wisata Indonesia yang nyaman, terencana, dan berkesan di setiap ceritanya.</p>
 
             <div class="row g-3 mt-2">
               <div class="col-sm-6">
@@ -129,8 +129,8 @@
     <section id="why" class="section why">
       <div class="container">
         <div class="section-head text-center">
-          <h2 class="section-title">Kenapa Memilih <span class="hero-brand">JelajahNusa</span></h2>
-          <p class="section-text">Beberapa alasan kenapa perjalanan bersama kami terasa lebih tenang dan menyenangkan.</p>
+          <h2 class="section-title">Kenapa Memilih <span class="hero-brand">JelajahNusa</span>?</h2>
+          <p class="section-text">Alasan mengapa perjalanan bersama kami lebih tenang dan menyenangkan.</p>
         </div>
 
         <div class="row g-4">
@@ -138,42 +138,42 @@
             <article class="why-card">
               <div class="why-icon"><i class="bi bi-calendar-check-fill" aria-hidden="true"></i></div>
               <h3>Itinerari Terencana</h3>
-              <p>Jadwal perjalanan disusun rapi supaya titik-titik utama tetap terkunjungi tanpa terburu-buru.</p>
+              <p>Jadwal tertata rapi agar semua destinasi utama terkunjungi tanpa terburu-buru.</p>
             </article>
           </div>
           <div class="col-12 col-md-6 col-lg-4">
             <article class="why-card">
               <div class="why-icon"><i class="bi bi-person-badge-fill" aria-hidden="true"></i></div>
               <h3>Pemandu Berpengalaman</h3>
-              <p>Pemandu mendampingi dari awal sampai akhir dan siap menjelaskan setiap lokasi yang dikunjungi.</p>
+              <p>Pemandu mendampingi penuh dan siap menjelaskan setiap lokasi wisata.</p>
             </article>
           </div>
           <div class="col-12 col-md-6 col-lg-4">
             <article class="why-card">
               <div class="why-icon"><i class="bi bi-cash-coin" aria-hidden="true"></i></div>
               <h3>Harga Transparan</h3>
-              <p>Harga per orang tertera jelas di setiap paket, lengkap dengan daftar fasilitas yang termasuk.</p>
+              <p>Harga per orang tertera jelas, lengkap dengan daftar fasilitasnya.</p>
             </article>
           </div>
           <div class="col-12 col-md-6 col-lg-4">
             <article class="why-card">
               <div class="why-icon"><i class="bi bi-bag-check-fill" aria-hidden="true"></i></div>
               <h3>Fasilitas Lengkap</h3>
-              <p>Paket mencakup kebutuhan utama seperti transportasi, penginapan, tiket masuk, dan pemandu.</p>
+              <p>Sudah termasuk transportasi, penginapan, tiket masuk, dan pemandu.</p>
             </article>
           </div>
           <div class="col-12 col-md-6 col-lg-4">
             <article class="why-card">
               <div class="why-icon"><i class="bi bi-ticket-perforated-fill" aria-hidden="true"></i></div>
               <h3>Booking Mudah</h3>
-              <p>Pilih paket, isi formulir, dan lihat estimasi total langsung dari halaman ini.</p>
+              <p>Pilih paket, isi formulir, dan lihat estimasi total langsung di halaman ini.</p>
             </article>
           </div>
           <div class="col-12 col-md-6 col-lg-4">
             <article class="why-card">
               <div class="why-icon"><i class="bi bi-headset" aria-hidden="true"></i></div>
               <h3>Dukungan Pelanggan</h3>
-              <p>Tim reservasi siap membantu menjawab pertanyaan lewat telepon, email, atau Instagram.</p>
+              <p>Tim reservasi siap membantu lewat telepon, email, atau Instagram.</p>
             </article>
           </div>
         </div>
@@ -190,42 +190,50 @@
 
         <div class="row g-4">
           <div class="col-md-6 col-lg-3">
-            <article class="dest-card">
+            <article class="dest-card" data-destinasi="bali">
               <div class="dest-photo"><img src="assets/images/bali.jpg" alt="Pantai dan pura di Bali"></div>
               <div class="dest-body">
                 <h3>Uluwatu Temple</h3>
                 <p class="dest-loc"><i class="bi bi-geo-alt-fill"></i> Bali</p>
-                <p>Pura megah di atas tebing curam dengan panorama laut lepas dan budaya Bali yang kental.</p>
+                <p class="dest-rating"></p>
+                <p class="dest-desc">Pura di atas tebing curam dengan panorama laut dan budaya Bali yang kental.</p>
+                <button type="button" class="btn btn-ocean btn-sm w-100 dest-btn">Lihat Detail</button>
               </div>
             </article>
           </div>
           <div class="col-md-6 col-lg-3">
-            <article class="dest-card">
+            <article class="dest-card" data-destinasi="rajaampat">
               <div class="dest-photo"><img src="assets/images/raja-ampat.jpg" alt="Gugusan pulau Raja Ampat"></div>
               <div class="dest-body">
                 <h3>Raja Ampat</h3>
                 <p class="dest-loc"><i class="bi bi-geo-alt-fill"></i> Papua Barat Daya</p>
-                <p>Kepulauan dengan keindahan laut dan terumbu karang.</p>
+                <p class="dest-rating"></p>
+                <p class="dest-desc">Kepulauan dengan keindahan laut dan terumbu karang.</p>
+                <button type="button" class="btn btn-ocean btn-sm w-100 dest-btn">Lihat Detail</button>
               </div>
             </article>
           </div>
           <div class="col-md-6 col-lg-3">
-            <article class="dest-card">
+            <article class="dest-card" data-destinasi="bromo">
               <div class="dest-photo"><img src="assets/images/bromo.jpg" alt="Gunung Bromo saat matahari terbit"></div>
               <div class="dest-body">
                 <h3>Bromo</h3>
                 <p class="dest-loc"><i class="bi bi-geo-alt-fill"></i> Jawa Timur</p>
-                <p>Pegunungan dengan panorama matahari terbit.</p>
+                <p class="dest-rating"></p>
+                <p class="dest-desc">Pegunungan dengan panorama matahari terbit.</p>
+                <button type="button" class="btn btn-ocean btn-sm w-100 dest-btn">Lihat Detail</button>
               </div>
             </article>
           </div>
           <div class="col-md-6 col-lg-3">
-            <article class="dest-card">
+            <article class="dest-card" data-destinasi="labuanbajo">
               <div class="dest-photo"><img src="assets/images/labuan-bajo.jpg" alt="Pulau dan laut Labuan Bajo"></div>
               <div class="dest-body">
                 <h3>Labuan Bajo</h3>
                 <p class="dest-loc"><i class="bi bi-geo-alt-fill"></i> Nusa Tenggara Timur</p>
-                <p>Gerbang menuju Pulau Komodo dan gugusan pulau eksotis.</p>
+                <p class="dest-rating"></p>
+                <p class="dest-desc">Gerbang menuju Pulau Komodo dan gugusan pulau eksotis.</p>
+                <button type="button" class="btn btn-ocean btn-sm w-100 dest-btn">Lihat Detail</button>
               </div>
             </article>
           </div>
@@ -305,7 +313,7 @@
           <div class="row g-4 align-items-center">
             <div class="col-lg-5 booking-intro">
               <h3>Booking Paket Wisata</h3>
-              <p>Isi data di samping, pilih paket dan tanggal keberangkatan. Tim kami akan menghubungi Anda untuk konfirmasi.</p>
+              <p>Lengkapi formulir, pilih paket dan tanggal keberangkatan. Tim kami akan segera mengonfirmasi.</p>
               <div class="booking-total">
                 <span>Estimasi total</span>
                 <strong id="bookingTotal">Rp0</strong>
@@ -326,7 +334,7 @@
                   </div>
                   <div class="col-md-6">
                     <label for="bkTelepon" class="form-label">No. Telepon</label>
-                    <input type="tel" class="form-control" id="bkTelepon" placeholder="08xxxxxxxxxx">
+                    <input type="tel" inputmode="numeric" class="form-control" id="bkTelepon" placeholder="08xxxxxxxxxx">
                     <div class="invalid-feedback" id="errBkTelepon"></div>
                   </div>
                   <div class="col-md-6">
@@ -736,6 +744,94 @@
             </div>
             <button type="button" class="galeri-link" id="galeriJelajah">Jelajahi Indonesia</button>
           </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL DETAIL DESTINASI ===================== -->
+  <div class="modal fade" id="modalDetailDestinasi" tabindex="-1" aria-labelledby="destJudul" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content galeri-modal">
+        <button type="button" class="btn-close galeri-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        <img src="" alt="" id="destFoto" class="galeri-foto">
+        <div class="galeri-body">
+          <div class="galeri-top">
+            <span class="galeri-pill" id="destPill"></span>
+            <span class="dest-rating-modal" id="destRating"></span>
+          </div>
+          <h2 class="galeri-judul" id="destJudul"></h2>
+          <p class="galeri-desk" id="destDeskripsi"></p>
+
+          <div class="dest-info">
+            <h3>Waktu terbaik berkunjung</h3>
+            <p id="destWaktu"></p>
+            <h3>Aktivitas populer</h3>
+            <ul class="dest-aktivitas" id="destAktivitas"></ul>
+          </div>
+
+          <div class="galeri-footer">
+            <p class="galeri-lokasi"><i class="bi bi-geo-alt-fill"></i> <span id="destLokasi"></span></p>
+            <button type="button" class="btn btn-sunset" id="destLihatPaket">Lihat Paket Wisata</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL DETAIL PEMBAYARAN ===================== -->
+  <div class="modal fade" id="modalPembayaran" tabindex="-1" aria-labelledby="payModalJudul" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <button type="button" class="btn-close payment-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        <div class="modal-header">
+          <div>
+            <p class="pay-kode mb-1">Kode Booking: <strong id="payKode">JN-0000</strong></p>
+            <h2 class="modal-title" id="payModalJudul">Detail Pembayaran</h2>
+          </div>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="pay-box">
+                <h3 class="pay-box-title"><i class="bi bi-person-fill" aria-hidden="true"></i> Data Pemesan</h3>
+                <ul class="pay-list">
+                  <li><span>Nama</span><strong id="payNama"></strong></li>
+                  <li><span>Email</span><strong id="payEmail"></strong></li>
+                  <li><span>No. Telepon</span><strong id="payTelepon"></strong></li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="pay-box">
+                <h3 class="pay-box-title"><i class="bi bi-suitcase-lg-fill" aria-hidden="true"></i> Rincian Perjalanan</h3>
+                <ul class="pay-list">
+                  <li><span>Paket</span><strong id="payPaket"></strong></li>
+                  <li><span>Keberangkatan</span><strong id="payTanggal"></strong></li>
+                  <li><span>Peserta</span><strong id="payPeserta"></strong></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="pay-summary mt-3">
+            <div class="pay-summary-row">
+              <span>Rincian harga</span>
+              <span id="payRincianHarga"></span>
+            </div>
+            <div class="pay-summary-row">
+              <span>Biaya layanan</span>
+              <span>Gratis</span>
+            </div>
+            <div class="pay-summary-total">
+              <span>Total Pembayaran</span>
+              <strong id="payTotal">Rp0</strong>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Tutup</button>
+          <button type="button" class="btn btn-sunset" id="btnKonfirmasiBayar">Konfirmasi Pembayaran</button>
         </div>
       </div>
     </div>
